@@ -1,0 +1,291 @@
+
+/* ================== GLOBAL STYLES ================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* ================== IMAGE DISPLAY ================== */
+
+#randomImage {
+  position: absolute;
+  top: 70px;
+  left: 90px;
+  width: 70%;
+  max-width: 700px;
+  height: auto;
+  display: block;
+  border-radius: 16px;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  backdrop-filter: blur(4px);
+}
+
+#randomImage:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* ================== BADGES & COUNTERS ================== */
+
+.badge-base {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.5px;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  transition: all 0.25s ease;
+  position: absolute;
+}
+
+#roundcounter {
+  top: 15px;
+  left: 15px;
+  padding: 14px 28px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+#roundcounter:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 28px rgba(102, 126, 234, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+#totalpoints {
+  top: 15px;
+  right: 15px;
+  padding: 14px 28px;
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 20px rgba(245, 87, 108, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+#totalpoints:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 28px rgba(245, 87, 108, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+#totalpoints::before {
+  content: "🏆 ";
+  font-size: 20px;
+  margin-right: 4px;
+}
+
+#distancebadge {
+  top: 80px;
+  right: 15px;
+  padding: 14px 28px;
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 20px rgba(79, 172, 254, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  font-size: 16px;
+}
+
+#distancebadge:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 28px rgba(79, 172, 254, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* ================== MAP CONTAINER ================== */
+
+#mapContainer {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  text-align: center;
+}
+
+#Karte {
+  width: 550px;
+  height: auto;
+  border: 3px solid rgba(255, 255, 255, 0.4);
+  border-radius: 12px;
+  display: block;
+  margin: 0 auto;
+  cursor: crosshair;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease;
+}
+
+#Karte:hover {
+  transform: scale(1.02);
+}
+
+#confirmButton {
+  margin-top: 10px;
+  padding: 12px 180px;
+  background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 15px rgba(67, 233, 123, 0.4);
+  transition: all 0.25s ease;
+  text-transform: uppercase;
+}
+
+#confirmButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(67, 233, 123, 0.6);
+}
+
+#confirmButton:active {
+  transform: translateY(0);
+}
+
+/* ================== START SCREEN ================== */
+
+#Startscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  align-items: center;
+  z-index: 1000;
+}
+
+#Startbutton {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 18px 50px;
+  font-size: 26px;
+  letter-spacing: 1px;
+  background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  z-index: 1001;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+#Startbutton:hover {
+  transform: translate(-50%, -50%) scale(1.05);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+}
+
+#Startbutton:active {
+  transform: translate(-50%, -50%) scale(0.98);
+}
+
+/* ================== END SCREEN ================== */
+
+#Endscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(20, 20, 25, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: 40px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  z-index: 998;
+  display: none;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  animation: fadeIn 0.4s ease forwards;
+}
+
+#Endpunktzahl,
+#Restartbutton {
+  position: fixed;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 20px 60px;
+  font-size: 26px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35), 0 0 20px rgba(245, 87, 108, 0.5);
+  transition: all 0.25s ease;
+  z-index: 999;
+  display: none;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+#Endpunktzahl:hover,
+#Restartbutton:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45), 0 0 30px rgba(245, 87, 108, 0.7);
+}
+
+#Endpunktzahl:active,
+#Restartbutton:active {
+  transform: translate(-50%, -50%) scale(0.95);
+}
+
+#Endpunktzahl {
+  top: 40%;
+}
+
+#Restartbutton {
+  top: 58%;
+}
+
+/* ================== CREDITS ================== */
+
+#credits {
+  position: fixed;
+  bottom: 15px;
+  left: 15px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: "Segoe UI", Arial, sans-serif;
+  z-index: 1002;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* ================== ANIMATIONS ================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+
